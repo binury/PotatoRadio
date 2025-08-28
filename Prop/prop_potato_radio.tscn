@@ -1,11 +1,23 @@
-[gd_scene load_steps=7 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://mods/PotatoRadio/Prop/prop_potato_radio.gd" type="Script" id=1]
 [ext_resource path="res://mods/PotatoRadio/Prop/prop_potato_radio_int.gd" type="Script" id=2]
 [ext_resource path="res://mods/PotatoRadio/Prop/boombox.obj" type="ArrayMesh" id=3]
+[ext_resource path="res://Assets/Textures/circle_fade.png" type="Texture" id=4]
+[ext_resource path="res://Assets/Textures/flower.png" type="Texture" id=5]
 
 [sub_resource type="SpatialMaterial" id=3]
-albedo_color = Color( 1, 0, 0, 1 )
+albedo_color = Color( 0.964706, 0.145098, 0.490196, 1 )
+metallic = 1.0
+metallic_specular = 0.15
+metallic_texture = ExtResource( 5 )
+metallic_texture_channel = 3
+roughness = 0.63
+roughness_texture = ExtResource( 4 )
+roughness_texture_channel = 3
+clearcoat_enabled = true
+clearcoat = 1.0
+clearcoat_gloss = 0.5
 
 [sub_resource type="AudioStreamGenerator" id=4]
 buffer_length = 5.0
@@ -21,11 +33,21 @@ mesh = ExtResource( 3 )
 material/0 = SubResource( 3 )
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform( 0.999888, 2.09795e-09, -0.0149744, -2.09696e-09, 1, 8.17853e-11, -0.0149744, 5.03753e-11, -0.999888, -0.0308778, 0.214124, 0.253976 )
 stream = SubResource( 4 )
-unit_db = 10.0
-unit_size = 5.0
-max_db = 6.0
-max_distance = 35.0
+attenuation_model = 2
+unit_size = 14.5
+max_distance = 55.0
+bus = "Guitar"
+emission_angle_enabled = true
+emission_angle_degrees = 81.3
+emission_angle_filter_attenuation_db = -28.6
+attenuation_filter_cutoff_hz = 20500.0
+attenuation_filter_db = -3.1
+doppler_tracking = 2
+__meta__ = {
+"_edit_lock_": true
+}
 
 [node name="Interactable" type="Area" parent="."]
 script = ExtResource( 2 )

@@ -106,9 +106,18 @@ func set_title(name: String):
 
 func _on_play_pressed():
 	var url = $Panel / URL.text
+	var regex = RegEx.new()
+	# We need to remove lists here (or fix this thru yt-dlp)
+	# TODO remove pp, si, ...
+	regex.compile("(?<=(\\?|&))list=\\w+")
+	url = regex.sub(url, "")
+	url = url.trim_suffix("?")
+
 	emit_signal("play_url", url)
 	# TODO: Don't hide?
 	# hide()
+	var button = $Panel/HBoxContainer/stop
+	button["text"] = "pause"
 
 func set_url(url: String):
 	var text_box = $Panel / URL
@@ -123,10 +132,27 @@ func _on_close_pressed():
 
 
 func _on_stop_pressed():
+	var Chat = get_node_or_null("/root/ToesSocks/Chat")
+	var Players = get_node_or_null("/root/ToesSocks/Players")
+	var button: Button = $Panel/HBoxContainer/stop
+	var current_text = button["text"]
+	if current_text == "pause":
+		button["text"] = "unpause"
+		Chat.emote_as(Players.get_username(Players.local_player), "paused the radio", "Grey", true)
 	emit_signal("stop")
+	else:
+		button["text"] = "pause"
+		Chat.emote_as(Players.get_username(Players.local_player), "resumed the radio", "Grey", true)
+		_on_play_pressed()
+
 
 
 func _on_music_vol_value_changed(value):
 	var music_label = $Panel / muc_vol / VBoxContainer / music_label
 	emit_signal("set_volume", value)
 	music_label.text = str(value * 100.0) + "%"
+
+
+func _on_PlaybackSlider_value_changed(value: float) -> void:
+	pass # Replace with function body.
+	set_current_time(value)

@@ -7,6 +7,8 @@ const SAMPLE_HZ = 44100.0
 
 #var YTStream = null
 #var node = null
+
+## The external GodotAudioStream code
 var _yt_stream
 var _generator
 
@@ -16,7 +18,7 @@ onready var Lure = get_node("/root/SulayreLure")
 
 
 func make_generator(audio_player):
-	var generator = AudioStreamGenerator.new()
+	var generator: = AudioStreamGenerator.new()
 	generator.buffer_length = 1
 	audio_player.stream = generator
 
@@ -37,7 +39,7 @@ func stop(id):
 	if _yt_stream:
 		_yt_stream.stop()
 
-func play_url(id, url: String, player):
+func play_url(id, url: String, player, position = 0.0):
 	if id != _current_radio:
 		if not _current_radio:
 			_current_radio = id

@@ -142,7 +142,7 @@ margin_right = 115.0
 margin_bottom = 63.0
 rect_pivot_offset = Vector2( 243, 71 )
 size_flags_horizontal = 3
-text = "Stop"
+text = "pause"
 script = ExtResource( 3 )
 __meta__ = {
 "_edit_use_anchors_": true
@@ -174,10 +174,10 @@ focus_mode = 1
 placeholder_text = " Enter media URL"
 
 [node name="muc_vol" type="HBoxContainer" parent="Panel"]
-margin_left = 290.0
-margin_top = 290.0
-margin_right = 638.0
-margin_bottom = 376.0
+margin_left = 310.0
+margin_top = 292.0
+margin_right = 658.0
+margin_bottom = 378.0
 size_flags_horizontal = 3
 
 [node name="Label" type="Label" parent="Panel/muc_vol"]
@@ -185,7 +185,7 @@ margin_top = 24.0
 margin_right = 172.0
 margin_bottom = 61.0
 size_flags_horizontal = 3
-text = "Volume: "
+text = "VOL🔉"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel/muc_vol"]
 margin_left = 176.0
@@ -218,35 +218,36 @@ anchor_left = 0.046
 anchor_top = 0.234
 anchor_right = 0.289
 anchor_bottom = 0.626
-margin_left = -1.95803
-margin_top = -5.092
-margin_right = 13.963
-margin_bottom = -5.168
+margin_left = 6.042
+margin_top = -29.172
+margin_right = 1.50299
+margin_bottom = -49.708
 expand = true
 stretch_mode = 1
 
 [node name="PlaybackSlider" type="HSlider" parent="Panel"]
-anchor_left = 0.306
-anchor_top = 0.5
+anchor_left = 0.051
+anchor_top = 0.535
 anchor_right = 0.9
-anchor_bottom = 0.609
-margin_left = 19.062
-margin_top = 15.52
+anchor_bottom = 0.611
+margin_left = -0.323002
+margin_top = -0.030014
 margin_right = 19.3
-margin_bottom = 0.157959
+margin_bottom = 0.161987
 max_value = 1.0
 step = 0.001
 value = 0.1
+tick_count = 25
 
 [node name="SongName" type="RichTextLabel" parent="Panel"]
 anchor_left = 0.318
 anchor_top = 0.229
 anchor_right = 0.939
 anchor_bottom = 0.416
-margin_left = 6.98599
-margin_top = 0.19799
+margin_left = 6.98601
+margin_top = 0.117996
 margin_right = 7.05292
-margin_bottom = -0.00798035
+margin_bottom = -0.0879669
 size_flags_horizontal = 3
 custom_colors/default_color = Color( 1, 1, 1, 1 )
 tab_size = 24
@@ -257,10 +258,10 @@ anchor_left = 0.302
 anchor_top = 0.607
 anchor_right = 0.397
 anchor_bottom = 0.695
-margin_left = 18.754
-margin_top = -7.00601
-margin_right = 18.819
-margin_bottom = -7.15005
+margin_left = -165.246
+margin_top = 28.994
+margin_right = -107.181
+margin_bottom = 28.69
 rect_pivot_offset = Vector2( 50, 19 )
 custom_colors/default_color = Color( 1, 1, 1, 1 )
 custom_fonts/normal_font = ExtResource( 5 )
@@ -271,10 +272,10 @@ anchor_left = 0.068
 anchor_top = 0.092
 anchor_right = 0.759
 anchor_bottom = 0.175
-margin_left = -9.764
-margin_top = -3.136
-margin_right = -14.807
-margin_bottom = -3.15001
+margin_left = -20.764
+margin_top = -45.136
+margin_right = -206.807
+margin_bottom = -45.15
 custom_colors/default_color = Color( 1, 1, 1, 1 )
 bbcode_enabled = true
 bbcode_text = "No one's Radio"
@@ -286,3 +287,4 @@ text = "No one's Radio"
 [connection signal="pressed" from="Panel/HBoxContainer/play" to="." method="_on_play_pressed"]
 [connection signal="text_changed" from="Panel/URL" to="." method="_on_URL_text_changed"]
 [connection signal="value_changed" from="Panel/muc_vol/VBoxContainer/music_vol" to="." method="_on_music_vol_value_changed"]
+[connection signal="value_changed" from="Panel/PlaybackSlider" to="." method="_on_PlaybackSlider_value_changed"]

@@ -54,39 +54,50 @@ func _exit_tree():
 		PotatoRadio.set_active_radio(null)
 
 func stop_radio():
-	PotatoRadio.stop(actor_id)
+	if _audio and _audio["playing"]:
+		_audio["stream_paused"] = true
+	# PotatoRadio.stop(actor_id)
 
 func sync_radio_stop():
-	print("SYNC RADIO STOP")
+	stop_radio()
 	if controlled:
-		stop_radio()
 		Network._send_actor_action(actor_id, "stop_radio", [], true)
 	else:
-		stop_radio()
+		# Stop listening for non-owners TODO
 		PotatoRadio.set_active_radio(null)
 		_prop_gui.hide()
 
 
-func play_radio(url):
+func play_radio(url, position = 0.0):
 	# TODO ignore if playing back
-	if url == state:
+	if _audio["stream_paused"]:
+		if url == state:
+			_audio["stream_paused"] = false
+			return
+
+	# Oops
+	if url == state and PotatoRadio.get_playback_position() != 0:
 		return
-	print("playing", url)
+
+	# Wtf?
 	if not url or not PotatoRadio:
 		breakpoint
 		return
+
 	_prop_gui.set_url(url)
 	state = url
-	PotatoRadio.play_url(actor_id, url, _audio)
+	PotatoRadio.play_url(actor_id, url, _audio, position)
+
 
 func set_radio_volume(volume):
 	_audio.unit_db = linear2db(volume)
 
 
 func sync_radio_play(url):
-	print("SYNC RADIO PLAY")
+	# print("SYNC RADIO PLAY")
 	if not controlled: return
 	play_radio(url)
+	# TODO Position
 	Network._send_actor_action(actor_id, "play_radio", [url], true)
 
 func _on_Interactable__activated():
@@ -106,9 +117,8 @@ func _process(delta: float)->void :
 		return
 
 	if PotatoRadio.is_radio_active(actor_id):
-
 		_update_player_display()
-		_interactable.text = "OPEN GUI\n%s's RADIO" % prop_owner_name
+		_interactable.text = "Open %s's radio" % prop_owner_name
 	else:
 		_reset_display()
 
@@ -128,6 +138,7 @@ func _update_player_display()->void :
 	_update_playback_progress(metadata, current_position)
 
 func _update_track_info(metadata: Dictionary)->void :
+	# TODO: This spams constantly
 	var title = metadata.get("title", "Unknown")
 	_prop_gui.set_title(title)
 
@@ -138,6 +149,7 @@ func _update_track_info(metadata: Dictionary)->void :
 		_prop_gui.set_thumbnail_default()
 
 func _update_playback_progress(metadata: Dictionary, current_position: float)->void :
+#	print("UPDATING PLAYBACK PROGRESS")
 	var duration = metadata.get("duration")
 	if duration:
 		_prop_gui.set_current_time(current_position / duration)
